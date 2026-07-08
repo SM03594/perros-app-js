@@ -1,0 +1,118 @@
+:root {
+    --bg: #fdf6ec;
+    --ink: #2b241d;
+    --accent: #c1602a;
+    --accent-soft: #e8b998;
+    --card: #ffffff;
+    --border: #e4d8c6;
+}
+
+* { 
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px;
+}
+
+h1 {
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+}
+
+p.subtitle {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #7a6f5f;
+    margin-top: 0;
+    margin-bottom: 32px;
+}
+
+.buscador {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+}
+
+#raza-input {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+#raza-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#buscar-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+#buscar-btn:hover {
+    background: #a44e21;
+}
+
+#buscar-btn:focus-visible,
+#raza-input:focus-visible {
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+#contenedor-resultados {
+    margin-top: 32px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#contenedor-resultados img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+}
+
+.mensaje {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #7a6f5f;
+    text-align: center;
+}
+
+.mensaje.error {
+    color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    .buscador { flex-direction: column; }
+    #contenedor-resultados img { width: 100%; max-width: 320px; }
+}
