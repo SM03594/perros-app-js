@@ -5,6 +5,7 @@
     --accent-soft: #e8b998;
     --card: #ffffff;
     --border: #e4d8c6;
+    --red: #b52409;
 }
 
 * { 
@@ -108,8 +109,10 @@ p.subtitle {
     text-align: center;
 }
 
-.mensaje.error {
-    color: var(--accent);
+.mensaje-error {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 1.25rem;
 }
 
 @media (max-width: 600px) {

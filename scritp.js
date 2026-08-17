@@ -5,13 +5,12 @@ const contenedorResultados = document.getElementById('contenedor-resultados');
 let estado = {
     raza: 'Pastor Belga',
     fotos: []
-}
+};
 
+function render() {
+    contenedorResultados.replaceChildren();
 
-function render () {
-    let fotosEstado = estado.fotos;
-
-    fotosEstado.forEach((fotoUrl) => {
+    estado.fotos.forEach((fotoUrl) => {
         const imagen = document.createElement("img");
         imagen.src = fotoUrl;
         contenedorResultados.appendChild(imagen);
@@ -20,28 +19,37 @@ function render () {
     input.value = estado.raza;
 }
 
+function mostrarError(mensaje) {
+    contenedorResultados.replaceChildren();
 
-function buscar () {
-    estado.raza = input.value;
-    const strLink = "https://dog.ceo/api/breed/" + estado.raza.toLowerCase() + "/images/random/3";
-   
-    fetch(strLink)
-    .then((respuesta) => {
-        if(!respuesta.ok) throw new Error ("Respuesta no esta OK");
-        return respuesta.json();
-    })
-    .then((datos) => {
-      estado.fotos = datos.message;
-      contenedorResultados.replaceChildren();
-      render();
-    })
-    .catch(() => {
-      alert("Llamado a Dog API fue un fracaso");
-    });
-
+    const parrafoError = document.createElement("p");
+    parrafoError.textContent = mensaje;
+    parrafoError.classList.add("mensaje-error");
+    contenedorResultados.appendChild(parrafoError);
 }
 
+function buscarPerros() {
+    const cantImgs = 6;
+    estado.raza = input.value.trim();
 
-buscarBtn.addEventListener("click", buscar);
+    const strLink = "https://dog.ceo/api/breed/" + estado.raza.toLowerCase() + "/images/random/" + String(cantImgs);
 
+    fetch(strLink)
+        .then((respuesta) => {
+            if (!respuesta.ok) {
+                throw new Error("La raza '" + estado.raza + "' no fue encontrada (error " + respuesta.status + ")");
+            }
+            return respuesta.json();
+        })
+        .then((datos) => {
+            estado.fotos = datos.message;
+            render();
+        })
+        .catch((error) => {
+            console.log("Error al buscar perros:", error.message);
+            estado.fotos = [];
+            mostrarError("No se pudieron obtener fotos para esa raza, verifica el nombre e intenta de nuevo.");
+        });
+}
 
+buscarBtn.addEventListener("click", buscarPerros);
