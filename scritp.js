@@ -49,6 +49,10 @@ async function buscarPerros() {
         const datos = await respuesta.json();
 
         estado.fotos = datos.message;
+
+        // retardo de 2 segundos
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
         render();
     } catch (error) {
         console.log("Error al buscar perros:", error.message);
