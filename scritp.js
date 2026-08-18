@@ -2,10 +2,12 @@ const input = document.getElementById('raza-input');
 const buscarBtn = document.getElementById('buscar-btn');
 const contenedorResultados = document.getElementById('contenedor-resultados');
 
+
 let estado = {
     raza: 'Pastor Belga',
     fotos: []
 };
+
 
 function render() {
     contenedorResultados.replaceChildren();
@@ -19,6 +21,7 @@ function render() {
     input.value = estado.raza;
 }
 
+
 function mostrarError(mensaje) {
     contenedorResultados.replaceChildren();
 
@@ -27,6 +30,7 @@ function mostrarError(mensaje) {
     parrafoError.classList.add("mensaje-error");
     contenedorResultados.appendChild(parrafoError);
 }
+
 
 function buscarPerros() {
     const cantImgs = 6;
@@ -51,5 +55,6 @@ function buscarPerros() {
             mostrarError("No se pudieron obtener fotos para esa raza, verifica el nombre e intenta de nuevo.");
         });
 }
+
 
 buscarBtn.addEventListener("click", buscarPerros);
