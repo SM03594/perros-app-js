@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buscador de razas de perro</title>
   <link rel="icon" href="imagenes/perro-favicon.png" type="image/x-icon">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
   <body>
@@ -17,6 +17,11 @@
     <div class="buscador">
       <input type="text" id="raza-input" placeholder="Ej: bulldog, corgi, akita..." autocomplete="off">
       <button id="buscar-btn">Buscar</button>
+    </div>
+
+    <div id="spinner-cargando" class="oculto">
+      <div class="spinner"></div>
+      <p>Cargando...</p>
     </div>
 
     <div id="contenedor-resultados">
