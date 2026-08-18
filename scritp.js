@@ -34,10 +34,11 @@ function mostrarError(mensaje) {
 
 
 async function buscarPerros() {
-    const cantImgs = 9;
     estado.raza = input.value.trim();
+    const nombreRazaParaUrl = estado.raza.toLowerCase().replaceAll(" ", "/");
+    const cantImgs = 9;
 
-    const strLink = "https://dog.ceo/api/breed/" + estado.raza.toLowerCase() + "/images/random/" + String(cantImgs);
+    const strLink = "https://dog.ceo/api/breed/" + nombreRazaParaUrl + "/images/random/" + String(cantImgs);
 
     // remover contenidos del conedor de resultados
     contenedorResultados.replaceChildren();
