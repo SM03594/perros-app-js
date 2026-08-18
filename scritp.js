@@ -32,28 +32,29 @@ function mostrarError(mensaje) {
 }
 
 
-function buscarPerros() {
-    const cantImgs = 6;
+async function buscarPerros() {
+    const cantImgs = 9;
     estado.raza = input.value.trim();
 
     const strLink = "https://dog.ceo/api/breed/" + estado.raza.toLowerCase() + "/images/random/" + String(cantImgs);
 
-    fetch(strLink)
-        .then((respuesta) => {
-            if (!respuesta.ok) {
-                throw new Error("La raza '" + estado.raza + "' no fue encontrada (error " + respuesta.status + ")");
-            }
-            return respuesta.json();
-        })
-        .then((datos) => {
-            estado.fotos = datos.message;
-            render();
-        })
-        .catch((error) => {
-            console.log("Error al buscar perros:", error.message);
-            estado.fotos = [];
-            mostrarError("No se pudieron obtener fotos para esa raza, verifica el nombre e intenta de nuevo.");
-        });
+    try {
+        const respuesta = await fetch(strLink);
+
+        if (!respuesta.ok) {
+            throw new Error("La raza '" + estado.raza + "' no fue encontrada (error " + respuesta.status + ")");
+        }
+
+        // Es asincrono porque tarda en trasformar el body de la respuesta a json
+        const datos = await respuesta.json();
+
+        estado.fotos = datos.message;
+        render();
+    } catch (error) {
+        console.log("Error al buscar perros:", error.message);
+        estado.fotos = [];
+        mostrarError("No se pudieron obtener fotos para esa raza, verifica el nombre e intenta de nuevo.");
+    }
 }
 
 
